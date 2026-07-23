@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>jQuery Mobile Collapsible</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css"/>
+  <script src="https://code.jquery.com/jquery-1.11.3.min.js"></script>
+  <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+</head>
+<body>
+<div data-role="page">
+  <div data-role="header" data-position="fixed">
+    <a href="index.html" class="ui-btn ui-corner-all ui-icon-back ui-btn-icon-left">Back</a>
+    <h1>jQM Listview</h1>
+  </div>
+  <div role="main" class="ui-content">
+    <h2>Listview Thumbnail</h2>
+    <ul data-role="listview" data-inset="true">
+      <li>
+        <a href="#popupTeacher" data-rel="popup" data-position-to="window" data-transition="fade">
+          <img src="https://via.placeholder.com/80x80/3F51B5/FFFFFF?text=T1">
+          <h2>Dinzky Ichigo III</h2>
+          <p>IT Instructor</p>
+        </a>
+        <div data-role="popup" id="popupTeacher" data-theme="a" data-overlay-theme="b">
+          <a href="#" data-rel="back" class="ui-btn ui-corner-all ui-shadow ui-btn-a ui-icon-delete ui-btn-icon-notext ui-btn-right">Close</a>
+          <img src="https://via.placeholder.com/300x300/3F51B5/FFFFFF?text=Dinzky+Ichigo+III" style="max-height:300px;" alt="Dinzky Ichigo III">
+        </div>
+      </li>
+      <li>
+        <a href="#popup2" data-rel="popup" data-position-to="window" data-transition="fade">
+          <img src="https://via.placeholder.com/80x80/E91E63/FFFFFF?text=T2">
+          <h2>Sample Person</h2>
+          <p>Mobile Developer</p>
+        </a>
+        <div data-role="popup" id="popup2" data-theme="a" data-overlay-theme="b">
+          <a href="#" data-rel="back" class="ui-btn ui-corner-all ui-shadow ui-btn-a ui-icon-delete ui-btn-icon-notext ui-btn-right">Close</a>
+          <img src="https://via.placeholder.com/300x300/E91E63/FFFFFF?text=Sample+Person" style="max-height:300px;" alt="Sample Person">
+        </div>
+      </li>
+      <li>
+        <a href="#popup3" data-rel="popup" data-position-to="window" data-transition="fade">
+          <img src="https://via.placeholder.com/80x80/4CAF50/FFFFFF?text=T3">
+          <h2>Another Person</h2>
+          <p>Graphics Artist</p>
+        </a>
+        <div data-role="popup" id="popup3" data-theme="a" data-overlay-theme="b">
+          <a href="#" data-rel="back" class="ui-btn ui-corner-all ui-shadow ui-btn-a ui-icon-delete ui-btn-icon-notext ui-btn-right">Close</a>
+          <img src="https://via.placeholder.com/300x300/4CAF50/FFFFFF?text=Another+Person" style="max-height:300px;" alt="Another Person">
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div data-role="footer" data-position="fixed"><h4>Mobile Application Development - Vernie Esgana</h4></div>
+</div>
+</body>
+</html>

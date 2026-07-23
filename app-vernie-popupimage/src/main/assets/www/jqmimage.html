@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>jQuery Mobile Popup Image</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css"/>
+  <script src="https://code.jquery.com/jquery-1.11.3.min.js"></script>
+  <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+  <style>
+    .popphoto { max-height: 512px; width: 100%; }
+    .popup-photo-wrap { text-align: center; padding: 10px; }
+  </style>
+</head>
+<body>
+<div data-role="page">
+  <div data-role="header" data-position="fixed">
+    <a href="index.html" class="ui-btn ui-corner-all ui-icon-back ui-btn-icon-left">Back</a>
+    <h1>jQM Popup Image</h1>
+  </div>
+  <div role="main" class="ui-content">
+    <h2>Popup Image</h2>
+    <p>Click a button below to view a popup image.</p>
+
+    <a href="#popup1" data-rel="popup" data-position-to="window" data-transition="fade" class="ui-btn">View Photo 1</a>
+    <div data-role="popup" id="popup1" data-theme="a" data-overlay-theme="b">
+      <a href="#" data-rel="back" class="ui-btn ui-corner-all ui-shadow ui-btn-a ui-icon-delete ui-btn-icon-notext ui-btn-right">Close</a>
+      <div class="popup-photo-wrap">
+        <img class="popphoto" src="https://via.placeholder.com/400x300/4CAF50/FFFFFF?text=Photo+1" alt="Photo 1" style="max-height:512px;">
+      </div>
+    </div>
+
+    <a href="#popup2" data-rel="popup" data-position-to="window" data-transition="fade" class="ui-btn">View Photo 2</a>
+    <div data-role="popup" id="popup2" data-theme="a" data-overlay-theme="b">
+      <a href="#" data-rel="back" class="ui-btn ui-corner-all ui-shadow ui-btn-a ui-icon-delete ui-btn-icon-notext ui-btn-right">Close</a>
+      <div class="popup-photo-wrap">
+        <img class="popphoto" src="https://via.placeholder.com/400x300/2196F3/FFFFFF?text=Photo+2" alt="Photo 2" style="max-height:512px;">
+      </div>
+    </div>
+
+    <a href="#popup3" data-rel="popup" data-position-to="window" data-transition="fade" class="ui-btn">View Photo 3</a>
+    <div data-role="popup" id="popup3" data-theme="a" data-overlay-theme="b">
+      <a href="#" data-rel="back" class="ui-btn ui-corner-all ui-shadow ui-btn-a ui-icon-delete ui-btn-icon-notext ui-btn-right">Close</a>
+      <div class="popup-photo-wrap">
+        <img class="popphoto" src="https://via.placeholder.com/400x300/FF5722/FFFFFF?text=Photo+3" alt="Photo 3" style="max-height:512px;">
+      </div>
+    </div>
+  </div>
+  <div data-role="footer" data-position="fixed"><h4>Mobile Application Development - Vernie Esgana</h4></div>
+</div>
+</body>
+</html>

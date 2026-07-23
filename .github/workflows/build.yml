@@ -1,0 +1,74 @@
+name: Build 9 APKs
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses || true
+
+      - name: Install Android build tools
+        run: sdkmanager "build-tools;34.0.0" "platforms;android-34" || true
+
+      - name: Download Gradle wrapper JAR
+        run: |
+          mkdir -p gradle/wrapper
+          curl -fsSL \
+            "https://github.com/gradle/gradle/raw/v8.4.0/gradle/wrapper/gradle-wrapper.jar" \
+            -o gradle/wrapper/gradle-wrapper.jar || \
+          curl -fsSL \
+            "https://repo1.maven.org/maven2/org/gradle/gradle/8.4/gradle-wrapper-8.4.jar" \
+            -o gradle/wrapper/gradle-wrapper.jar || \
+          (
+            apt-get install -y gradle 2>/dev/null || true
+            gradle wrapper --gradle-version 8.4 || true
+          )
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.4'
+
+      - name: Build all 9 APKs
+        run: gradle assembleDebug --parallel --continue
+        env:
+          ANDROID_HOME: ${{ env.ANDROID_SDK_ROOT }}
+
+      - name: Collect APKs
+        run: |
+          mkdir -p apk-output
+          find . -path "*/build/outputs/apk/debug/*.apk" -exec cp {} apk-output/ \;
+          echo "=== APKs collected ==="
+          ls -lh apk-output/
+
+      - name: Upload APKs as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nine-apks
+          path: apk-output/*.apk
+          if-no-files-found: error
+          retention-days: 90

@@ -1,0 +1,10 @@
+rootProject.name = "NineApks"
+include ':app-vernie-collapsible'
+include ':app-vernie-popupimage'
+include ':app-vernie-listview'
+include ':app-garrel-collapsible'
+include ':app-garrel-popupimage'
+include ':app-garrel-listview'
+include ':app-zoe-collapsible'
+include ':app-zoe-popupimage'
+include ':app-zoe-listview'
